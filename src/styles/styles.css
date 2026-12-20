@@ -423,6 +423,17 @@ input[type='range']::-moz-range-thumb {
   font-variant-numeric: tabular-nums;
 }
 
+/* === Error banner === */
+.error-banner {
+  border: 1px solid var(--red);
+  background: var(--red-light);
+  color: var(--red-dark);
+}
+
+html.dark .error-banner {
+  color: #ff8ba7;
+}
+
 /* === Coming soon === */
 .coming-soon {
   text-align: center;
