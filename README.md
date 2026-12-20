@@ -1,16 +1,54 @@
-# Lotto application
+# Lottostat
 
-This is a simple application which utilizes the Norsk Tipping API to fetch the combined results of lotto games between two dates.
-I have only implemented the normal lotto game and nothing more, even though the API supports more games.
+A statistical website for Norsk Tipping lotteries (Lotto, Viking Lotto, Eurojackpot)
+plus sports odds (Oddsen). Built with Next.js (App Router) and Chart.js. All lottery
+data is fetched client-side from Norsk Tipping's public API and rendered as charts,
+tables and prize statistics.
+
+## Getting started
+
+Requirements: Node.js >= 20.9 and [pnpm](https://pnpm.io) 10 (via Corepack):
+
+```sh
+corepack enable
+corepack prepare pnpm@latest-10 --activate
+```
+
+Install and run:
+
+```sh
+pnpm install
+pnpm dev      # development server on http://localhost:3000
+```
+
+Other scripts:
+
+```sh
+pnpm build    # production build (static export to ./out in production mode)
+pnpm start    # serve the production build
+pnpm lint     # eslint
+```
+
+## Project layout
+
+```
+src/app/            Next.js App Router pages (/, /lotto, /viking, /euro, /oddsen, /about)
+src/components/     Shared components (game/GamePage.tsx, lotto/chart.tsx, per-game dashboards)
+src/getAPIData.ts   Chunked fetcher for the Norsk Tipping lottery API (15-week chunks)
+src/types/          TypeScript types for the API responses
+src/styles/         Global stylesheet
+```
+
+## Deployment
+
+- **GitHub Pages**: deployed automatically by `.github/workflows/react.yml` on pushes
+  to `master`. Static export with `basePath: /lotto` (see `next.config.js`).
+- **Docker**: `Dockerfile` builds a Node 22 Alpine image using pnpm.
 
 ## The API
-I found this API in December 2022, and then I could get all the data from one date to another without any problems.
-However, when I went back in the summer of 2023 to work more on this project the API was restricted to fetching a maximum of 15 weeks at a time.
-I find this a bit funny, and would like to believe that I was the reason for this restriction. For instance I tried pulling all numbers between 01.01.2000 and to the current date at which I worked on the project.
-This operation took at least 1 min to complete, and show up in the website.
 
-Feel free to use the API yourself. I will try to implement a better version for this application at [badeklubben.no](https://badeklubben.no).
-
-## The project now
-
-Have used the project to learn about docer, github actions, and how to deploy an application to github pages using actions.
+Lottery results come from `https://api.norsk-tipping.no/LotteryGameInfo/v2/api/results/{game}`.
+Since summer 2023 the API limits each request to a 15-week date range, so
+`src/getAPIData.ts` splits long periods into sequential chunks (e.g. 20 years =
+~69 requests) and reports progress to the UI. Failed chunks raise an error that the
+game pages show as a visible error banner instead of silently rendering partial data.
