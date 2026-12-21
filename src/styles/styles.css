@@ -931,3 +931,69 @@ html.dark body {
   background: #3a3a3a;
   color: #ccc;
 }
+
+/* === Tallgenerator (number generator) === */
+.tallgenerator-select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.tallgenerator-select:focus,
+.tallgenerator-select:hover {
+  border-color: var(--accent);
+}
+
+.tallgenerator-slider {
+  padding: 0.75rem 0;
+}
+
+.generated-rows-period {
+  font-size: 0.85rem;
+  margin: 1rem 0 0.75rem;
+}
+
+.generated-rows-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.generated-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.generated-row-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  min-width: 4.5rem;
+}
+
+.lotto-ball {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.dark .tallgenerator-select {
+  background: #1c1c1e;
+  color: #f0f0f0;
+  border-color: #3a3a3a;
+}

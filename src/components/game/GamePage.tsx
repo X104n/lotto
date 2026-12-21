@@ -42,6 +42,11 @@ function formatDate(iso: string): string {
   return `${day}.${month}.${year}`;
 }
 
+function periodLabel(data: DrawResult[]): string {
+  const dates = data.map((d) => d.drawDate).sort();
+  return `${formatDate(dates[0])} – ${formatDate(dates[dates.length - 1])}`;
+}
+
 export interface GamePageProps {
   /** API path segment, e.g. 'lotto', 'vikinglotto', 'eurojackpot all' */
   gameId: string;
@@ -54,9 +59,12 @@ export interface GamePageProps {
   /** Unique id prefix for the custom-date form fields */
   fieldPrefix: string;
   Dashboard: React.ComponentType<{ data: DrawResult[] }>;
+  /** Optional extra section rendered below the dashboard when data is loaded,
+   *  receiving the same draws and a period label */
+  ExtraSection?: React.ComponentType<{ data: DrawResult[]; periodLabel: string }>;
 }
 
-const GamePage = ({ gameId, theme, title, intro, fieldPrefix, Dashboard }: GamePageProps) => {
+const GamePage = ({ gameId, theme, title, intro, fieldPrefix, Dashboard, ExtraSection }: GamePageProps) => {
   const [activeInterval, setActiveInterval] = useState<Interval | null>(null);
   const [progress, setProgress] = useState<FetchProgress | null>(null);
   const [data, setData] = useState<DrawResult[] | undefined>(undefined);
@@ -182,12 +190,11 @@ const GamePage = ({ gameId, theme, title, intro, fieldPrefix, Dashboard }: GameP
         </div>
       )}
 
-      {!loading && !error && data && data.length > 0 && <Dashboard data={data} />}
-
-      {!loading && !error && data && data.length === 0 && (
-        <div className="card">
-          <p>Ingen trekningstall funnet for denne perioden.</p>
-        </div>
+      {!loading && !error && data && data.length > 0 && (
+        <>
+          <Dashboard data={data} />
+          {ExtraSection && <ExtraSection data={data} periodLabel={periodLabel(data)} />}
+        </>
       )}
 
       {!loading && !data && !error && activeInterval !== 'custom' && (
